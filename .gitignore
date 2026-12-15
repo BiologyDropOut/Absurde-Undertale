@@ -1,0 +1,13 @@
+# Ne jamais publier les fichiers du jeu
+*.win
+*.ios
+*.droid
+*.unx
+*.ogg
+*.exe
+*.dll
+Undertale*/
+travail/
+venv/
+models/
+__pycache__/
