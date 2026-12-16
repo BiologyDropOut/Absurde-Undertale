@@ -282,7 +282,10 @@ def recoller(valeur, squelette, unites, traductions, glossaire=None):
       on raccourcit si ça déborde (ou on ajoute une bulle si le texte en avait déjà plusieurs)."""
     visage = bool(re.search(r"\\[EF][0-9]", valeur))
     dialogue = "* " in valeur
-    peut_ajouter = "/" in valeur
+    # Le jeu ne sait changer de boîte avec "/" que si le texte suivant existe dans le code du jeu :
+    # un "/" ajouté au milieu d'un texte qui n'en avait pas plante le jeu. On n'ajoute donc de
+    # boîte que si l'original en avait déjà une au milieu (le "/" final ne compte pas).
+    peut_ajouter = "/" in re.sub(r"/[%^*\"]*$", "", valeur)
     boites_orig = [len(re.findall(r"[&#]", b)) + 1 for b in valeur.split("/")]
     n_boite = 0
     sortie, prefixe_boite, lignes_utilisees = "", "", 0
@@ -290,6 +293,8 @@ def recoller(valeur, squelette, unites, traductions, glossaire=None):
         if isinstance(el, int):
             u = unites[el]
             t = preparer(u, traductions[el], glossaire)
+            if "/" not in u.texte:
+                t = t.replace("/", " ")      # un "/" dans le texte changerait de boîte et planterait le jeu
             if u.fixe is not None:                    # colonne : on garde la largeur exacte
                 debut = u.avant + ("* " if u.puce else "")
                 mot = ""

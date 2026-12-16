@@ -50,9 +50,9 @@ tu n'en as pas besoin pour jouer.
 
 Le mod est en cours de test, il reste des défauts :
 
-- **Blocages (soft lock) possibles.** Un premier blocage lors d'un combat (3e choix d'ACT) a été corrigé, mais d'autres textes mal découpés peuvent encore figer le jeu ou le faire planter, surtout dans les combats à plusieurs monstres. Si ça t'arrive, note le monstre et l'action, et ouvre un ticket (*Issue*).
+- **Blocages (soft lock) ou plantages possibles.** Deux causes ont été corrigées (code `/*` et changement de boîte `/` au milieu d'un texte), mais d'autres textes mal découpés peuvent encore figer ou faire planter le jeu, surtout dans les combats à plusieurs monstres. Si ça t'arrive, note le monstre, l'action et le message d'erreur, et ouvre un ticket (*Issue*).
 - **Textes qui n'ont aucun sens.** C'est voulu, mais certaines traductions sont vides, tournent en boucle ou perdent des puces (`* `) au début des lignes (une vingtaine de textes).
-- **Mise en page.** Des phrases peuvent déborder de la boîte de dialogue ou être coupées au mauvais endroit.
+- **Mise en page.** Les phrases trop longues sont coupées et finissent par « ... » ; certaines peuvent aussi déborder de la boîte.
 - **Pas d'accents.** La police du jeu n'en a pas, ils sont retirés (« é » devient « e »).
 - **Installeur Windows peu testé.** Il a été écrit sous Linux et n'a pas été éprouvé sur beaucoup de machines.
 - **Images non traduites.** Les textes dessinés dans les images (boutons FIGHT / ACT / ITEM / MERCY, etc.) restent en anglais.
