@@ -366,6 +366,10 @@ def recoller(valeur, squelette, unites, traductions, glossaire=None):
                 n_boite += 1
             elif re.fullmatch(r"\\[EFTM][A-Za-z0-9]", el):
                 prefixe_boite += el
+    # "/" suivi de "*" = code spécial des boutiques (le jeu se bloque ailleurs, "soft lock").
+    # On glisse un \W (blanc, sans effet visible) entre les deux, sauf si l'original l'avait déjà.
+    if "/*" not in valeur:
+        sortie = re.sub(r"/(?=\*)", lambda m: "/\\W", sortie)
     return sortie
 
 def verifier(original, final):
