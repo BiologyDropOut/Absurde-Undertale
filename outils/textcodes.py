@@ -295,6 +295,8 @@ def recoller(valeur, squelette, unites, traductions, glossaire=None):
             t = preparer(u, traductions[el], glossaire)
             if "/" not in u.texte:
                 t = t.replace("/", " ")      # un "/" dans le texte changerait de boîte et planterait le jeu
+            if "%" not in u.texte:
+                t = t.replace("%", " pour cent")   # un "%" dans le texte (hors fin de texte) planterait le jeu
             if u.fixe is not None:                    # colonne : on garde la largeur exacte
                 debut = u.avant + ("* " if u.puce else "")
                 mot = ""
